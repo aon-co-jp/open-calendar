@@ -52,7 +52,7 @@ A three-month calendar for your desktop, with Google Calendar events and the Gma
 | 領域 | 採用候補と検証内容 |
 | --- | --- |
 | 画面 | RHTML、RCSS、RTypeScript、Reaxt、RBootStrap。ReaxtではReact、Next.js、Nuxt.js、NestJS、jQueryとの互換範囲を検証 |
-| アプリ・サーバー | Pythonに近い構文とRustの実行基盤を目指すRMojo、およびFastAPI互換を目指すRFastAPI |
+| アプリ・サーバー | RMojoはPythonに近い構文とRustの実行基盤の両立を目指しています。RFastAPIはFastAPIと互換性があり、Python、Mojo、RMojoのフレームワークとして動作します。 |
 | データ・通信 | aruaru-dbとopen-cosmo。内部通信は独自のREST APIを設けず、既存クライアントを維持できるVersionLess APIを検討 |
 | 配備 | ConoHa VPSで試作版の運用を検証 |
 
@@ -106,7 +106,7 @@ Japanese will be the default language, with English as an option. Regional setti
 | Area | Proposed tools and evaluation goals |
 | --- | --- |
 | Interface | RHTML, RCSS, RTypeScript, Reaxt, and RBootStrap. Evaluate Reaxt compatibility with React, Next.js, Nuxt.js, NestJS, and jQuery. |
-| Application and server | RMojo aims to combine Python-like syntax with a Rust execution layer. RFastAPI targets FastAPI compatibility. |
+| Application and server | RMojo aims to combine Python-like syntax with a Rust execution layer. RFastAPI is compatible with FastAPI and works as a framework for Python, Mojo, and RMojo. |
 | Data and communication | aruaru-db and open-cosmo. Evaluate a VersionLess API that preserves existing clients without a custom internal REST API. |
 | Deployment | Test prototype hosting on ConoHa VPS. |
 
