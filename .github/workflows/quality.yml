@@ -22,6 +22,7 @@ jobs:
           rustup target add wasm32-unknown-unknown
           node scripts/wasm.cjs
           for f in web/*.js; do node --check "$f"; done
+          node tests/name.cjs
           node --test tests/dates.test.js
           TZ=America/New_York node --test tests/dates.test.js
       - uses: actions/setup-go@v5

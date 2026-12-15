@@ -1,4 +1,4 @@
-# open-calendar — 壁カレ
+# open-calendar — 壁カレ（オープン・ソース版）
 
 **壁に掛けたカレンダーのように、前後の月と予定をひと目で。**
 
@@ -31,7 +31,7 @@ Google Calendar, Gmail, sign-in, sharing, privacy controls, classification, inte
 
 ## 日本語
 
-壁カレは、祝日を含む3か月分のカレンダーをデスクトップに常時表示し、予定と関連メールを一緒に確認できるアプリを目指しています。
+壁カレ（オープン・ソース版）は、祝日を含む3か月分のカレンダーをデスクトップに常時表示し、予定と関連メールを一緒に確認できるアプリを目指しています。
 
 **開発状況**　Windows・Android の試作版です。以下の利用例は開発目標を含みます。Google 連携は未実装です。
 
@@ -85,7 +85,7 @@ Google Calendar, Gmail, sign-in, sharing, privacy controls, classification, inte
 
 ## English
 
-Kabe-Kare (壁カレ) is a planned desktop calendar that keeps three months and their holidays in view. It will connect Google Calendar events with related Gmail messages.
+Kabe-Kare (Open Source Edition) is a planned desktop calendar that keeps three months and their holidays in view. It will connect Google Calendar events with related Gmail messages.
 
 **Prototype status** — Windows and Android builds are available for testing. The scenarios below include planned features. Google integration is pending.
 

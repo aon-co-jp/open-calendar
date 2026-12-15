@@ -1,6 +1,6 @@
 ﻿[Setup]
 AppId=jp.co.aon.opencalendar
-AppName=壁カレ
+AppName=壁カレ（オープン・ソース版）
 AppVersion=0.1.0
 AppPublisher=aon-co-jp
 DefaultDirName={localappdata}\Programs\OpenCalendar
@@ -28,8 +28,8 @@ CreateUninstallRegKey=no
 Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
 
 [Messages]
-ReadyLabel1=壁カレをインストールします。
-ReadyLabel2a=「インストール」を押すと、完了後に壁カレが開きます。
+ReadyLabel1=壁カレ（オープン・ソース版）をインストールします。
+ReadyLabel2a=「インストール」を押すと、完了後に壁カレ（オープン・ソース版）が開きます。
 ButtonInstall=インストール(&I)
 
 [Files]
@@ -38,7 +38,7 @@ Source: "..\dist\app\web\*"; DestDir: "{app}\web"; Flags: ignoreversion recurses
 
 #ifndef IsolatedTest
 [Icons]
-Name: "{userprograms}\壁カレ"; Filename: "{app}\Calendar.exe"
+Name: "{userprograms}\壁カレ（オープン・ソース版）"; Filename: "{app}\Calendar.exe"
 
 [Run]
 Filename: "{app}\Calendar.exe"; Flags: nowait skipifsilent
@@ -58,5 +58,5 @@ end;
 
 function UpdateReadyMemo(Space, NewLine, UserInfo, DirectoryInfo, TypeInfo, ComponentsInfo, GroupInfo, TasksInfo: String): String;
 begin
-  Result := 'スタートメニューに「壁カレ」を追加します。' + NewLine + '自動起動は、インストール後に設定できます。';
+  Result := 'スタートメニューに「壁カレ（オープン・ソース版）」を追加します。' + NewLine + '自動起動は、インストール後に設定できます。';
 end;

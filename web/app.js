@@ -20,7 +20,7 @@ const t = (ja,english) => en ? english : ja;
 function render() {
   document.documentElement.lang=t('ja','en');
   get('language').textContent=t('English','日本語');
-  get('brand').textContent=t('壁カレ','Kabe-Kare');
+  get('brand').textContent=t('壁カレ（オープン・ソース版）','Kabe-Kare (Open Source Edition)');
   get('today').textContent=t('今日','Today');
   get('clear').textContent=t('解除','Clear');
   get('prev').ariaLabel=t('前月','Previous month');

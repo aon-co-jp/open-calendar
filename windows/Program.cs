@@ -20,14 +20,14 @@ sealed class CalendarWindow : Form
     const string Source = "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv";
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     readonly WebView2 view = new() { Dock = DockStyle.Fill };
-    readonly NotifyIcon tray = new() { Text = "壁カレ", Icon = SystemIcons.Application };
+    readonly NotifyIcon tray = new() { Text = "壁カレ（オープン・ソース版）", Icon = SystemIcons.Application };
     readonly System.Windows.Forms.Timer timer = new() { Interval = 86400000 };
     readonly HttpClient http = new(new HttpClientHandler { AllowAutoRedirect = false })
         { Timeout = TimeSpan.FromSeconds(20), MaxResponseContentBufferSize = 512000 };
 
     public CalendarWindow()
     {
-        Text = "壁カレ";
+        Text = "壁カレ（オープン・ソース版）";
         ClientSize = new Size(1140, 560);
         MinimumSize = new Size(365, 400);
         Controls.Add(view);

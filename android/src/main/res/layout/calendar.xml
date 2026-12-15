@@ -1,3 +1,3 @@
 <ImageView xmlns:android="http://schemas.android.com/apk/res/android"
  android:id="@+id/calendar" android:layout_width="match_parent" android:layout_height="match_parent"
- android:background="#EEF3F6" android:contentDescription="壁カレ / Calendar" android:scaleType="fitCenter"/>
+ android:background="#EEF3F6" android:contentDescription="@string/app_name" android:scaleType="fitCenter"/>

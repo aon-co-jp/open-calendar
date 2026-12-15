@@ -8,6 +8,8 @@ const assert=require('node:assert/strict');
     await page.clock.install({time:new Date(2027,11,31,23,59,45)});
     await page.goto(require('node:url').pathToFileURL('web/index.html').href);
     assert.equal(await page.locator('section').count(),3);
+    assert.equal(await page.title(),'壁カレ（オープン・ソース版）');
+    assert.equal(await page.locator('#brand').textContent(),await page.title());
     await page.click('[id="2027-12-30"]');
     await page.click('[id="2028-01-02"]',{modifiers:['Shift']});
     assert.equal(await page.locator('[aria-pressed=true]').count(),4);
