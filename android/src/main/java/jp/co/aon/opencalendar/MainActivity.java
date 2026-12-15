@@ -22,11 +22,17 @@ public final class MainActivity extends Activity {
 
     private void createView(boolean retry) {
         view=new WebView(this);
-        setContentView(view);
-        view.setOnApplyWindowInsetsListener((v,insets)->{
+        android.widget.FrameLayout frame=new android.widget.FrameLayout(this);
+        frame.setBackgroundColor(0xffeef3f6);
+        frame.addView(view);
+        setContentView(frame);
+        getWindow().getDecorView().setSystemUiVisibility(
+            android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
+            android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        frame.setOnApplyWindowInsetsListener((v,insets)->{
             v.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),
                          insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());
-            return insets;
+            return insets.consumeSystemWindowInsets();
         });
         WebSettings settings=view.getSettings();
         settings.setAllowFileAccess(false);
