@@ -7,9 +7,15 @@ name = "calendar-check"
 version = "0.1.0"
 dependencies = [
  "rhtml5",
+ "rjson",
 ]
 
 [[package]]
 name = "rhtml5"
 version = "0.1.0"
 source = "git+https://github.com/aon-co-jp/RHTML?rev=3c3ab229658adb082387796cdf898d299743cf16#3c3ab229658adb082387796cdf898d299743cf16"
+
+[[package]]
+name = "rjson"
+version = "0.1.0"
+source = "git+https://github.com/aon-co-jp/RJSON?rev=de6ec9684349c45f1ab743f0217046f842f16b85#de6ec9684349c45f1ab743f0217046f842f16b85"

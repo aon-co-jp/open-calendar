@@ -16,4 +16,4 @@ jobs:
       - run: curl --fail --max-time 30 --retry 2 https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv -o /tmp/calendar.csv
       - run: node scripts/update.cjs /tmp/calendar.csv
       - run: node --test tests/dates.test.js
-      - run: git diff --exit-code -- web/holidays.js
+      - run: git diff --exit-code -- web/holidays.js data/holidays.rjson

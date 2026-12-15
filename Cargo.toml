@@ -5,4 +5,5 @@ edition = "2021"
 publish = false
 
 [dependencies]
+rjson = { git = "https://github.com/aon-co-jp/RJSON", rev = "de6ec9684349c45f1ab743f0217046f842f16b85", default-features = false }
 rhtml5 = { git = "https://github.com/aon-co-jp/RHTML", rev = "3c3ab229658adb082387796cdf898d299743cf16" }

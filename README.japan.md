@@ -76,7 +76,7 @@ Google Calendar, Gmail, sign-in, sharing, privacy controls, classification, inte
 | --- | --- |
 | 画面 | RFaRea の WASM で日付を配置し、RHTML で構造を検査。RCSS、RTypeScript、RBootStrap は評価予定 |
 | アプリ・サーバー | RFaRea の入力検証と Hyper + Tokio を評価。RMojo は Python 風の構文と Rust の実行基盤を検討 |
-| データ・通信 | aruaru-dbとopen-cosmo。内部通信は独自のREST APIを設けず、既存クライアントを維持できるVersionLess APIを検討 |
+| データ・通信 | RJSON light で祝日データを検証。aruaru-db と open-cosmo による VersionLessAPI を計画 |
 | 配備 | ConoHa VPSで試作版の運用を検証 |
 
 互換性、速度、安全性は検証項目です。移植手順は `PORTING.md`、開発・運用方針は `POLICY.md` に記載しています。
@@ -130,7 +130,7 @@ Japanese will be the default language, with English as an option. Regional setti
 | --- | --- |
 | Interface | RFaRea WASM positions dates. RHTML checks markup. RCSS, RTypeScript and RBootStrap remain candidates. |
 | Application and server | Evaluate RFaRea validation and Hyper + Tokio, plus Python-like syntax with Rust execution via RMojo. |
-| Data and communication | aruaru-db and open-cosmo. Evaluate a VersionLess API that preserves existing clients without a custom internal REST API. |
+| Data and communication | RJSON light validates holiday data. Plan for aruaru-db and VersionLessAPI through open-cosmo. |
 | Deployment | Test prototype hosting on ConoHa VPS. |
 
 Compatibility, performance, and security still need testing. See `PORTING.md` for platform-specific instructions and `POLICY.md` for development and operations.
@@ -148,14 +148,15 @@ We will evaluate compatibility, performance and security before integrating exis
 | [RHTML](https://github.com/aon-co-jp/RHTML) · [RCSS](https://github.com/aon-co-jp/RCSS) · [RTypeScript](https://github.com/aon-co-jp/RTypeScript) · [RBootStrap](https://github.com/aon-co-jp/RBootStrap) | Rust による HTML5・CSS3・TypeScript・Bootstrap 互換性の検証 / Test Rust implementations against HTML5, CSS3, TypeScript and Bootstrap |
 | [RFaRea](https://github.com/aon-co-jp/RFaRea) | FastAPI・React・Next.js・Nest.js 互換を目標とする Rust 基盤 / Rust framework targeting FastAPI, React, Next.js and Nest.js compatibility |
 | [RMojo](https://github.com/aon-co-jp/RMojo) | Python 風の構文と Rust による内部処理 / Python-like syntax with Rust internals |
+| [RJSON](https://github.com/aon-co-jp/RJSON) | 祝日データの生成と検証 / Generate and validate holiday data with the light module |
 | [aruaru-db](https://github.com/aon-co-jp/aruaru-db) | 予定と同期状態の保存 / Store events and sync state |
 | [open-cosmo](https://github.com/aon-co-jp/open-cosmo) | GraphQL ゲートウェイ、ルーター、スキーマ管理 / GraphQL gateway, router and schema registry |
 
-### 通信設計 / API design
+### 通信設計 / VersionLessAPI
 
-バージョン番号を付けない単一の GraphQL スキーマを後方互換に保ちます。クライアントは登録済みの操作で必要な項目だけを取得します。内部 REST API は使用しません。外部サービスが REST を要求する場合のみ専用アダプターに隔離します。
+バージョン番号を付けない単一の GraphQL スキーマを後方互換に保ちます。クライアントは登録済みの操作で必要な項目だけを取得します。内部・外部とも REST API は使用しません。REST 専用の連携は保留します。現在の通信は内閣府の公開 CSV ファイルの取得のみです。open-cosmo への接続は未実装です。
 
-Maintain one backward-compatible, versionless GraphQL schema. Clients request only the fields they need through trusted operations. Internal REST APIs are prohibited. Isolate REST required by external providers in dedicated adapters.
+Maintain one backward-compatible, versionless GraphQL schema. Clients request only the fields they need through trusted operations. No internal or external REST APIs are allowed. Defer integrations requiring REST. The only current application download is a public Cabinet Office CSV file. Gateway integration is pending.
 
 ## 開発方針 / Engineering policy
 

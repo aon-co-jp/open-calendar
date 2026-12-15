@@ -7,7 +7,7 @@ import java.io.*;
 import java.net.URL;
 import java.util.concurrent.*;
 import javax.net.ssl.HttpsURLConnection;
-import org.json.JSONObject;
+import android.util.Base64;
 
 public final class MainActivity extends Activity {
     private static final String ROOT="https://calendar.example/";
@@ -17,6 +17,10 @@ public final class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        createView(true);
+    }
+
+    private void createView(boolean retry) {
         view=new WebView(this);
         setContentView(view);
         view.setOnApplyWindowInsetsListener((v,insets)->{
@@ -42,6 +46,14 @@ public final class MainActivity extends Activity {
                     }
                 }
                 return new WebResourceResponse("text/plain","UTF-8",null);
+            }
+            @Override public boolean onRenderProcessGone(WebView old,RenderProcessGoneDetail detail) {
+                ((android.view.ViewGroup)old.getParent()).removeView(old);
+                old.destroy();
+                view=null;
+                if(retry && !isFinishing())createView(false);
+                else finish();
+                return true;
             }
             @Override public void onPageFinished(WebView v,String url) {
                 if(!started && url.equals(ROOT+"index.html")){
@@ -70,10 +82,10 @@ public final class MainActivity extends Activity {
                         if(out.size()+count>512000)return;
                         out.write(bytes,0,count);
                     }
-                    String csv=JSONObject.quote(out.toString("Shift_JIS"));
+                    String csv=Base64.encodeToString(out.toByteArray(),Base64.NO_WRAP);
                     runOnUiThread(()->{
-                        if(!isDestroyed() && (ROOT+"index.html").equals(view.getUrl()))
-                            view.evaluateJavascript("acceptCSV("+csv+")",null);
+                        if(view!=null && !isDestroyed() && (ROOT+"index.html").equals(view.getUrl()))
+                            view.evaluateJavascript("acceptEncodedCSV('"+csv+"')",null);
                     });
                 }
             } finally {conn.disconnect();}
@@ -82,7 +94,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onDestroy(){
         worker.shutdownNow();
-        view.destroy();
+        if(view!=null)view.destroy();
         super.onDestroy();
     }
 }

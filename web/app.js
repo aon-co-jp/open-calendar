@@ -7,7 +7,9 @@ try {
   const csv=localStorage.getItem('jpCSV');
   if(csv) calendar=parseCalendar(csv,holidays);
 } catch { /* Keep bundled data. */ }
-function acceptCSV(csv) {
+function acceptEncodedCSV(encoded) {
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  const csv=new TextDecoder('shift_jis',{fatal:true}).decode(bytes);
   const next=parseCalendar(csv,calendar);
   localStorage.setItem('jpCSV',csv);
   calendar=next;

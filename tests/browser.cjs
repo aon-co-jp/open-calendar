@@ -15,6 +15,16 @@ const assert=require('node:assert/strict');
     assert.equal(await page.locator('[aria-pressed=true]').count(),4);
     await page.clock.fastForward(35000);
     assert.equal(await page.locator('[aria-current]').getAttribute('id'),'2028-01-01');
+    const csv=require('node:fs').readFileSync('data/holidays.rjson','utf8');
+    const records=[...csv.matchAll(/"(\d{4})-(\d\d)-(\d\d)": "([^"]+)"/g)];
+    assert.ok(records.length>=1067);
+    const raw='国民の祝日,名称\n'+records.map(([,y,m,d,n])=>[y,m,d].join('/')+','+n).join('\n');
+    await page.evaluate(text=>{const data=parseCalendar(text,holidays);if(!data['2027-03-22'])throw Error('missing holiday')},raw);
+    if (process.env.HOLIDAY_CSV) {
+      const encoded=require('node:fs').readFileSync(process.env.HOLIDAY_CSV).toString('base64');
+      await page.evaluate(value=>acceptEncodedCSV(value),encoded);
+      assert.ok(await page.evaluate(()=>localStorage.getItem('jpCSV').includes('元日')));
+    }
     await page.click('#language');
     await page.setViewportSize({width:360,height:740});
     assert.equal(await page.evaluate(()=>document.body.scrollWidth<=innerWidth),true);

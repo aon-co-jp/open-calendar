@@ -18,6 +18,17 @@ ConoHa VPS は未対応。TLS、秘密情報の注入、バックアップ復元
 
 ConoHa VPS deployment is pending. Verify TLS, secret injection, backup restoration and rollback before deployment.
 
+## 祝日 / Holidays
+
+内閣府の Shift_JIS CSV を保存し、以下を実行します。RJSON light が `data/holidays.rjson` を生成、検証し、共有画面用ファイルとの一致を確認します。
+
+Save the Cabinet Office Shift_JIS CSV and run the following commands. RJSON light generates and validates `data/holidays.rjson` and verifies the bundled browser copy.
+
+```sh
+node scripts/update.cjs holidays.csv
+cargo run --locked
+```
+
 ## ビルド / Build
 
 Rust、Node.js 24 以降、Windows は .NET 10 SDK と Inno Setup 6、Android は JDK 17、SDK 36 と Gradle 8.14.3 を使います。リポジトリのルートで対象のコマンドを実行してください。

@@ -2,9 +2,9 @@
 
 ## 通信とデータ / Transport and data
 
-内部 REST 禁止。open-cosmo とバージョンなしの GraphQL を使い、承認済み操作に限定する。外部 REST はサービス別アダプターに隔離する。公開範囲は非公開、プライバシーは ON を初期値とする。鍵、トークン、個人情報をコミットしない。
+内部・外部とも REST API を禁止する。open-cosmo と VersionLessAPI の方針で単一の GraphQL スキーマを維持し、登録済み操作に限定する。REST が必須の機能は保留する。公開 CSV ファイルはデータとして取得し、祝日の生成と検証には RJSON light を使用する。公開範囲は非公開、プライバシーは ON を初期値とする。鍵、トークン、個人情報をコミットしない。
 
-Use versionless GraphQL with trusted operations through open-cosmo. No internal REST. Isolate required third-party REST in provider adapters. Default to private visibility and privacy on. Keep keys, tokens and personal data out of Git.
+Use versionless GraphQL with trusted operations through open-cosmo. VersionLessAPI forbids version paths in this project. Prohibit REST clients and servers, including third-party integrations. Defer REST-only features. Download public CSV files as data and generate and validate holiday records using RJSON light. Default to private visibility and privacy on. Keep keys, tokens and personal data out of Git.
 
 ## 検証とリリース / Verification and releases
 

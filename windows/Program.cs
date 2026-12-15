@@ -2,7 +2,7 @@ using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 using Microsoft.Win32;
 using System.Text;
-using System.Text.Json;
+
 
 internal static class Program
 {
@@ -85,9 +85,8 @@ sealed class CalendarWindow : Form
     async Task RefreshHolidays()
     {
         try {
-            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
-            var csv = Encoding.GetEncoding(932).GetString(await http.GetByteArrayAsync(Source));
-            if (!IsDisposed) await view.ExecuteScriptAsync($"acceptCSV({JsonSerializer.Serialize(csv)})");
+            var csv = Convert.ToBase64String(await http.GetByteArrayAsync(Source));
+            if (!IsDisposed) await view.ExecuteScriptAsync($"acceptEncodedCSV('{csv}')");
         } catch (Exception e) when (e is HttpRequestException or TaskCanceledException or ObjectDisposedException) {
             System.Diagnostics.Debug.WriteLine(e.Message);
         }

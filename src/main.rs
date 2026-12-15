@@ -21,7 +21,9 @@ impl TokenSink for Page {
         }
     }
 }
+mod holidays;
 fn main() {
+    holidays::check();
     let mut page = Page::default();
     tokenize(include_str!("../web/index.html"), &mut page);
     assert_eq!(
