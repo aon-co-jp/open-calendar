@@ -1,0 +1,72 @@
+name: Quality
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          cmp README.md README.japan.md
+          cmp AI.md AGENTS.md && cmp AI.md CLAUDE.md && cmp AI.md GEMINI.md
+          npx --yes markdownlint-cli@0.45.0 --disable MD013 MD060 -- README.md README.japan.md PORTING.md POLICY.md
+          cargo fmt --check
+          cargo clippy --locked -- -D warnings
+          cargo run --locked
+          rustup target add wasm32-unknown-unknown
+          node scripts/wasm.cjs
+          for f in web/*.js; do node --check "$f"; done
+          node --test tests/dates.test.js
+          TZ=America/New_York node --test tests/dates.test.js
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - run: go install github.com/zricethezav/gitleaks/v8@v8.24.2
+      - run: gitleaks git --redact --no-banner
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
+      - run: node tests/browser.cjs
+      - run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y }
+          ./scripts/windows.ps1
+      - run: dotnet list windows/Calendar.csproj package --vulnerable --include-transitive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-preview
+          path: dist/installer.exe
+          if-no-files-found: error
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - run: gradle -p android assembleDebug bundleRelease lintDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android-preview
+          path: |
+            android/build/outputs/apk/debug/*.apk
+            android/build/outputs/bundle/release/*.aab
+          if-no-files-found: error

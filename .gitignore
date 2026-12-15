@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+**/build/
+.gradle/
+local.properties
+.env*
+*.jks
+*.keystore
+*.pfx
+*.user
+target/
+.tools/
+dist/
+.idea/

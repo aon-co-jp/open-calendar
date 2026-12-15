@@ -4,13 +4,36 @@
 
 A three-month calendar for your desktop, with Google Calendar events and the Gmail messages behind them.
 
+## 試作版の使い方 / Using the prototype
+
+Windows x64 では [Actions](https://github.com/aon-co-jp/open-calendar/actions/workflows/quality.yml) の成功した Windows-preview を展開し、**installer.exe** を開いて「インストール」を押します。WebView2 Runtime が必要です。.NET は同梱しています。最小化すると通知領域に常駐します。アイコンの右クリックで自動起動を設定できます。
+
+On Windows x64, extract Windows-preview from a successful [Actions](https://github.com/aon-co-jp/open-calendar/actions/workflows/quality.yml) run. Open **installer.exe** and press インストール. WebView2 Runtime is required. .NET is bundled. Minimize to the tray and right-click the icon to toggle startup.
+
+Android 8 以降ではデバッグ APK と未署名 AAB をビルドできます。ウィジェットは日付と今日の強調のみです。両 OS とも試作版で、正式配布用の署名はありません。
+
+Android 8 and later support the debug APK and unsigned AAB build targets. The widget shows dates and highlights today. Neither platform has a production signature.
+
+### 実装済み / Implemented
+
+- 前月・当月・翌月、年入力、月移動、Shift 範囲選択、複数選択、曜日別7色、日本語・英語の切り替え。選択は一時的です。
+- Three months, year input, month navigation, Shift ranges, disjoint selection, seven weekday colors and Japanese/English UI. Selections are temporary.
+- 毎年、翌年12月31日までの日付を自動算出します。[内閣府](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html)の日本の祝日・休日を1955年から2027年末まで同梱。起動時とアプリ実行中の24時間ごとに公式 CSV を取得し、検証後に反映します。未公表分は未確定と表示し、オフライン時は収録済みデータを使います。
+- The date horizon advances each year through December 31 of the following year. Bundled Japanese holidays cover 1955–2027. The app checks the [Cabinet Office](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html) CSV at startup and every 24 hours while running, applies validated updates, flags unpublished dates and retains offline data.
+
+### 未実装 / Pending
+
+Google カレンダー・Gmail、認証、共有、プライバシー制御、分類、海外の祝日、サーバー連携は未実装です。以下の構想と区別してください。
+
+Google Calendar, Gmail, sign-in, sharing, privacy controls, classification, international holidays and server integration are planned. The following scenarios describe the product roadmap.
+
 [日本語](#日本語) · [English](#english)
 
 ## 日本語
 
 壁カレは、祝日を含む3か月分のカレンダーをデスクトップに常時表示し、予定と関連メールを一緒に確認できるアプリを目指しています。
 
-**開発状況：企画・設計段階。** 以下は開発予定の仕様です。現時点で配布できるアプリや、動作確認済みのGoogle連携はありません。
+**開発状況**　Windows・Android の試作版です。以下の利用例は開発目標を含みます。Google 連携は未実装です。
 
 ### 予定の日からメールを探す
 
@@ -51,12 +74,12 @@ A three-month calendar for your desktop, with Google Calendar events and the Gma
 
 | 領域 | 採用候補と検証内容 |
 | --- | --- |
-| 画面 | RHTML、RCSS、RTypeScript、Reaxt、RBootStrap。ReaxtではReact、Next.js、Nuxt.js、NestJS、jQueryとの互換範囲を検証 |
-| アプリ・サーバー | RMojoはPythonに近い構文とRustの実行基盤の両立を目指しています。RFastAPIはFastAPIと互換性があり、Python、Mojo、RMojoのフレームワークとして動作します。 |
+| 画面 | RFaRea の WASM で日付を配置し、RHTML で構造を検査。RCSS、RTypeScript、RBootStrap は評価予定 |
+| アプリ・サーバー | RFaRea の入力検証と Hyper + Tokio を評価。RMojo は Python 風の構文と Rust の実行基盤を検討 |
 | データ・通信 | aruaru-dbとopen-cosmo。内部通信は独自のREST APIを設けず、既存クライアントを維持できるVersionLess APIを検討 |
 | 配備 | ConoHa VPSで試作版の運用を検証 |
 
-互換性、速度、安全性は検証項目です。移植手順は `PORTING.md`、開発・運用方針は `POLICY.md` にまとめる予定です。
+互換性、速度、安全性は検証項目です。移植手順は `PORTING.md`、開発・運用方針は `POLICY.md` に記載しています。
 
 リリース前にはビルド、静的解析、自動テスト、実機確認を行う方針です。特に年末年始、うるう日、時差、メールの受信日と予定日の違い、共有範囲の誤設定を重点的に確認します。日英の表記、リンク、Markdownも点検し、修正した不具合には再発防止テストを追加します。
 
@@ -64,7 +87,7 @@ A three-month calendar for your desktop, with Google Calendar events and the Gma
 
 Kabe-Kare (壁カレ) is a planned desktop calendar that keeps three months and their holidays in view. It will connect Google Calendar events with related Gmail messages.
 
-**Status: planning and design.** The features below are proposed. No application build is available yet, and Google integration has not been verified.
+**Prototype status** — Windows and Android builds are available for testing. The scenarios below include planned features. Google integration is pending.
 
 ### Find an email by the date of the event
 
@@ -105,12 +128,12 @@ Japanese will be the default language, with English as an option. Regional setti
 
 | Area | Proposed tools and evaluation goals |
 | --- | --- |
-| Interface | RHTML, RCSS, RTypeScript, Reaxt, and RBootStrap. Evaluate Reaxt compatibility with React, Next.js, Nuxt.js, NestJS, and jQuery. |
-| Application and server | RMojo aims to combine Python-like syntax with a Rust execution layer. RFastAPI is compatible with FastAPI and works as a framework for Python, Mojo, and RMojo. |
+| Interface | RFaRea WASM positions dates. RHTML checks markup. RCSS, RTypeScript and RBootStrap remain candidates. |
+| Application and server | Evaluate RFaRea validation and Hyper + Tokio, plus Python-like syntax with Rust execution via RMojo. |
 | Data and communication | aruaru-db and open-cosmo. Evaluate a VersionLess API that preserves existing clients without a custom internal REST API. |
 | Deployment | Test prototype hosting on ConoHa VPS. |
 
-Compatibility, performance, and security still need testing. Planned documentation includes `PORTING.md` for platform-specific instructions and `POLICY.md` for development and operations.
+Compatibility, performance, and security still need testing. See `PORTING.md` for platform-specific instructions and `POLICY.md` for development and operations.
 
 Release checks will cover builds, static analysis, automated tests, and physical devices. Priority cases include year boundaries, leap days, time zones, differences between message and event dates, and unintended sharing. Reviews will also check both languages, links, and Markdown. Bug fixes should include regression tests.
 
@@ -123,9 +146,8 @@ We will evaluate compatibility, performance and security before integrating exis
 | 基盤 / Project | 用途・検証内容 / Intended role and checks |
 | --- | --- |
 | [RHTML](https://github.com/aon-co-jp/RHTML) · [RCSS](https://github.com/aon-co-jp/RCSS) · [RTypeScript](https://github.com/aon-co-jp/RTypeScript) · [RBootStrap](https://github.com/aon-co-jp/RBootStrap) | Rust による HTML5・CSS3・TypeScript・Bootstrap 互換性の検証 / Test Rust implementations against HTML5, CSS3, TypeScript and Bootstrap |
-| [Reaxt](https://github.com/aon-co-jp/Reaxt) | React・Next.js・Nuxt.js・Nest.js・jQuery との連携と互換性 / Evaluate integration and compatibility with React, Next.js, Nuxt.js, Nest.js and jQuery |
+| [RFaRea](https://github.com/aon-co-jp/RFaRea) | FastAPI・React・Next.js・Nest.js 互換を目標とする Rust 基盤 / Rust framework targeting FastAPI, React, Next.js and Nest.js compatibility |
 | [RMojo](https://github.com/aon-co-jp/RMojo) | Python 風の構文と Rust による内部処理 / Python-like syntax with Rust internals |
-| [RFastAPI](https://github.com/aon-co-jp/RFastAPI) | Rust による FastAPI 互換性の検証 / Evaluate FastAPI compatibility in Rust |
 | [aruaru-db](https://github.com/aon-co-jp/aruaru-db) | 予定と同期状態の保存 / Store events and sync state |
 | [open-cosmo](https://github.com/aon-co-jp/open-cosmo) | GraphQL ゲートウェイ、ルーター、スキーマ管理 / GraphQL gateway, router and schema registry |
 

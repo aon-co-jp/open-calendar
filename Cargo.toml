@@ -1,0 +1,8 @@
+[package]
+name = "calendar-check"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+rhtml5 = { git = "https://github.com/aon-co-jp/RHTML", rev = "3c3ab229658adb082387796cdf898d299743cf16" }

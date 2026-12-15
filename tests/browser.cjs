@@ -1,0 +1,22 @@
+const {chromium}=require('playwright-core');
+const assert=require('node:assert/strict');
+(async()=>{
+  const browser=await chromium.launch({channel:'msedge',headless:true});
+  try {
+    const page=await browser.newPage();
+    page.on('pageerror',e=>{throw e});
+    await page.clock.install({time:new Date(2027,11,31,23,59,45)});
+    await page.goto(require('node:url').pathToFileURL('web/index.html').href);
+    assert.equal(await page.locator('section').count(),3);
+    await page.click('[id="2027-12-30"]');
+    await page.click('[id="2028-01-02"]',{modifiers:['Shift']});
+    assert.equal(await page.locator('[aria-pressed=true]').count(),4);
+    await page.clock.fastForward(35000);
+    assert.equal(await page.locator('[aria-current]').getAttribute('id'),'2028-01-01');
+    await page.click('#language');
+    await page.setViewportSize({width:360,height:740});
+    assert.equal(await page.evaluate(()=>document.body.scrollWidth<=innerWidth),true);
+    assert.match(await page.locator('footer').innerText(),/2029-12-31/);
+    console.log('Edge rollover and mobile layout passed');
+  } finally {await browser.close()}
+})();

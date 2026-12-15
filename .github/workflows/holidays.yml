@@ -1,0 +1,19 @@
+name: Check Cabinet Office holidays
+on:
+  schedule:
+    - cron: '23 20 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: curl --fail --max-time 30 --retry 2 https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv -o /tmp/calendar.csv
+      - run: node scripts/update.cjs /tmp/calendar.csv
+      - run: node --test tests/dates.test.js
+      - run: git diff --exit-code -- web/holidays.js
