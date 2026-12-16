@@ -62,6 +62,17 @@ function render() {
         notes.push(button.title);
       }
       button.setAttribute('aria-label',button.title);
+      button.onkeydown=e=>{
+        if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
+        if(!step) return;
+        e.preventDefault();
+        const target=new Date(date);
+        target.setDate(target.getDate()+step);
+        const targetId=key(target);
+        if(!get(targetId)) move(Math.sign(step));
+        get(targetId)?.focus();
+      };
       button.onclick=e=>{
         try { anchor=select(days,anchor,date,e.shiftKey); }
         catch { footer.textContent=t('範囲は10年以内で指定してください','Select at most ten years'); return; }

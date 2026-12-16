@@ -13,7 +13,11 @@ function select(days, anchor, date, shift) {
   }
   const d = new Date(Math.min(anchor,date));
   const end = Math.max(anchor,date);
-  if (end-d > 3660*86400000) throw new RangeError();
+  // Compare calendar dates so leap years and daylight saving cannot extend the limit.
+  const limitYear=d.getFullYear()+10;
+  const lastDay=new Date(limitYear,d.getMonth()+1,0).getDate();
+  const limit=new Date(limitYear,d.getMonth(),Math.min(d.getDate(),lastDay),12);
+  if (end > limit.getTime()) throw new RangeError();
   for (;d<=end;d.setDate(d.getDate()+1)) days.add(key(d));
   return anchor;
 }
