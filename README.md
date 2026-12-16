@@ -195,3 +195,15 @@ The copied Android logs show a successful Gradle build and a lint report with ze
 Google カレンダー、Gmail、認証、共有、プライバシー制御、分類、海外の祝日、サーバー連携は未実装です。日付の選択は一時的です。
 
 Google Calendar, Gmail, authentication, sharing, privacy controls, categorization, international holidays and server integration remain pending. Date selections are temporary.
+
+## 2026-12-16 / Verification on drive F / F ドライブでの再検証
+
+Five date tests passed in each of Asia/Tokyo and America/New_York. Edge passed the rollover and mobile layout checks. The Windows x64 installer passed isolated installation, web asset comparison and launch checks.
+
+東京とニューヨークの各タイムゾーンで日付テスト5件ずつが合格しました。Edge の日付更新とモバイル表示、Windows x64 の分離インストール、Web ファイル照合、起動試験にも合格しました。
+
+## 2026-12-16 / Distribution checks / 配布物の検証
+
+After migration the Android debug APK and release bundle built successfully. Lint reported zero errors and four warnings.
+
+移行後に Android のデバッグ APK とリリース用バンドルを生成しました。Lint はエラー0件、警告4件でした。

@@ -31,3 +31,15 @@ The copied Android logs show a successful Gradle build and a lint report with ze
 コピーしたログと移行後の実行結果を区別します。再検証時は対象コミット、OS、実行したテスト、残る警告を記録します。Google 連携の提供状況は認証、共有範囲、プライバシー制御とともに確認します。
 
 Distinguish copied logs from checks run after migration. Record the commit, operating system, tests and outstanding warnings for each new run. Verify authentication, sharing scope and privacy controls when assessing Google integration.
+
+## 2026-12-16 / Verification on drive F / F ドライブでの再検証
+
+The Rust test target built successfully but contained zero tests. Track browser and Android results separately.
+
+Rust のテスト対象はビルドに成功しましたが、テスト件数は0件です。ブラウザーと Android の結果は個別に記録します。
+
+## 2026-12-16 / Distribution checks / 配布物の検証
+
+Keep debug APKs separate from store distribution. The Android build check does not cover calendar interactions on a phone.
+
+デバッグ APK はストア配布用と区別します。Android ビルド確認にはスマホでのカレンダー操作は含みません。
