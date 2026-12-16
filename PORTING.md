@@ -47,3 +47,24 @@ gradle -p android assembleDebug bundleRelease lintDebug
 Windows の出力は `dist/installer.exe` です。RFaRea の出典は `vendor/rfarea/SOURCE` に記録し、更新時は WASM を再生成します。
 
 Windows produces `dist/installer.exe`. Record the RFaRea revision in `vendor/rfarea/SOURCE` and regenerate WASM after each update.
+
+## 2026-12-16 / 作業停止時点の記録 / Work paused
+
+移行元と F ドライブのコピーで、追記前のコミットが `c89a1ae` と一致しました。試作版は3か月表示、矢印キーによる日付移動、暦で10年を上限とする Shift 範囲選択に対応しています。Android ではシステムバーと見出しの重なりを避けるため、WebView の外側に余白を確保しています。
+
+Before this update, the source and the F drive copy both pointed to `c89a1ae`. The prototype shows three months, supports arrow-key navigation and limits Shift selections to ten calendar years. On Android, the layout reserves space outside the WebView to keep the heading clear of system bars.
+
+移行時の記録では Android の Gradle ビルドは成功し、Lint はエラー0件、警告5件でした。Windows 用の `dist/installer.exe` もコピーされています。移行後の再ビルドとインストール確認は未実施です。
+
+The copied Android logs show a successful Gradle build and a lint report with zero errors and five warnings. The Windows copy includes `dist/installer.exe`. A fresh build and installation check on the new drive are pending.
+
+### 再開手順 / Resuming work
+
+1. F ドライブ側の文書差分を保持し、移行元の古いコピーで上書きしないでください。Preserve the documentation changes on F when reconciling the two copies.
+2. Android SDK と Gradle の参照先を確認し、以下の日付テストを実行します。Check the Android SDK and Gradle paths, then run the date tests below.
+3. 月末・うるう日・10年の境界で日付移動と範囲選択を確認します。Check navigation and range selection at month boundaries, leap days and the ten-year limit.
+4. Android では見出しの位置と Lint 警告を再確認し、Windows では新しいインストーラーで起動を確認します。Recheck the heading and lint warnings on Android and verify startup after a fresh Windows installation.
+
+```sh
+node --test tests/dates.test.js
+```

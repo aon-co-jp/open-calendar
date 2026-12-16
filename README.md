@@ -181,3 +181,17 @@ Maintain one backward-compatible, versionless GraphQL schema. Clients request on
 スキーマまたは Protobuf の変更は配備前に `wgc subgraph check` で検査します。未実装・未検証・未測定の項目は完了扱いにせず、必須ゲートがすべて合格するまで正式リリースを停止します。
 
 Run `wgc subgraph check` before deploying schema or Protobuf changes. Keep unimplemented, unverified or unmeasured work open. Block official releases until all required gates pass.
+
+## 2026-12-16 / 作業停止時点の記録 / Work paused
+
+移行元と F ドライブのコピーで、追記前のコミットが `c89a1ae` と一致しました。試作版は3か月表示、矢印キーによる日付移動、暦で10年を上限とする Shift 範囲選択に対応しています。Android ではシステムバーと見出しの重なりを避けるため、WebView の外側に余白を確保しています。
+
+Before this update, the source and the F drive copy both pointed to `c89a1ae`. The prototype shows three months, supports arrow-key navigation and limits Shift selections to ten calendar years. On Android, the layout reserves space outside the WebView to keep the heading clear of system bars.
+
+移行時の記録では Android の Gradle ビルドは成功し、Lint はエラー0件、警告5件でした。Windows 用の `dist/installer.exe` もコピーされています。移行後の再ビルドとインストール確認は未実施です。
+
+The copied Android logs show a successful Gradle build and a lint report with zero errors and five warnings. The Windows copy includes `dist/installer.exe`. A fresh build and installation check on the new drive are pending.
+
+Google カレンダー、Gmail、認証、共有、プライバシー制御、分類、海外の祝日、サーバー連携は未実装です。日付の選択は一時的です。
+
+Google Calendar, Gmail, authentication, sharing, privacy controls, categorization, international holidays and server integration remain pending. Date selections are temporary.

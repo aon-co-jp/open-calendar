@@ -15,3 +15,19 @@ Reproduce defects and document causes, fixes and verification. Use dedicated bra
 スキーマと Protobuf の配備前に `wgc subgraph check` を必須とする。廃止予定のフィールドは利用がなくなるまで維持する。品質ゲート失敗・未検証時は正式リリース禁止。
 
 Require `wgc subgraph check` before schema or Protobuf deployment. Retain deprecated fields until telemetry shows zero usage. Block releases on failed or unverified gates.
+
+## 2026-12-16 / 作業停止時点の記録 / Work paused
+
+移行元と F ドライブのコピーで、追記前のコミットが `c89a1ae` と一致しました。試作版は3か月表示、矢印キーによる日付移動、暦で10年を上限とする Shift 範囲選択に対応しています。Android ではシステムバーと見出しの重なりを避けるため、WebView の外側に余白を確保しています。
+
+Before this update, the source and the F drive copy both pointed to `c89a1ae`. The prototype shows three months, supports arrow-key navigation and limits Shift selections to ten calendar years. On Android, the layout reserves space outside the WebView to keep the heading clear of system bars.
+
+移行時の記録では Android の Gradle ビルドは成功し、Lint はエラー0件、警告5件でした。Windows 用の `dist/installer.exe` もコピーされています。移行後の再ビルドとインストール確認は未実施です。
+
+The copied Android logs show a successful Gradle build and a lint report with zero errors and five warnings. The Windows copy includes `dist/installer.exe`. A fresh build and installation check on the new drive are pending.
+
+### 検証結果の扱い / Reporting verification
+
+コピーしたログと移行後の実行結果を区別します。再検証時は対象コミット、OS、実行したテスト、残る警告を記録します。Google 連携の提供状況は認証、共有範囲、プライバシー制御とともに確認します。
+
+Distinguish copied logs from checks run after migration. Record the commit, operating system, tests and outstanding warnings for each new run. Verify authentication, sharing scope and privacy controls when assessing Google integration.
