@@ -96,3 +96,11 @@ Gradle 8.14.3、JDK 17、Android SDK 36 を使用します。Windows インス�
 ~~~sh
 gradle -p android assembleDebug bundleRelease lintDebug
 ~~~
+
+## open-calendar — migration checklist / 移行時の確認
+
+Check the three-month view across December and January. Compare all-day event dates in two time zones on Windows, Android and the web.
+
+12月と1月をまたぐ3か月表示を確認します。Windows、Android、Web でタイムゾーンを2種類に切り替え、終日予定の日付を比較します。
+
+Record the revision, environment, expected and actual results. / 対象コミット、環境、期待値、実測値を記録します。

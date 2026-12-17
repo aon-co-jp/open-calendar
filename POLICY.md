@@ -43,3 +43,9 @@ Rust のテスト対象はビルドに成功しましたが、テスト件数は
 Keep debug APKs separate from store distribution. The Android build check does not cover calendar interactions on a phone.
 
 デバッグ APK はストア配布用と区別します。Android ビルド確認にはスマホでのカレンダー操作は含みません。
+
+## open-calendar — acceptance criteria / 判定基準
+
+Use synthetic events. Record APK and bundle builds, lint warnings and device results separately.
+
+架空の予定を使います。APK とバンドルのビルド、Lint 警告、実機の結果を分けて記録します。

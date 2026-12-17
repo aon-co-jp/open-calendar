@@ -207,3 +207,9 @@ Five date tests passed in each of Asia/Tokyo and America/New_York. Edge passed t
 After migration the Android debug APK and release bundle built successfully. Lint reported zero errors and four warnings.
 
 移行後に Android のデバッグ APK とリリース用バンドルを生成しました。Lint はエラー0件、警告4件でした。
+
+## 互換性の確認
+
+12月と1月をまたぐ3か月表示を確認します。Windows、Android、Web でタイムゾーンを2種類に切り替え、終日予定の日付を比較します。
+
+[PORTING.md](PORTING.md) · [POLICY.md](POLICY.md) · [AGENTS.md](AGENTS.md)
