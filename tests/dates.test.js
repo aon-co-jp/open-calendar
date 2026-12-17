@@ -49,3 +49,17 @@ test('reverse Shift range and disjoint selections',()=>{
   assert.equal(days.size,4);
   assert.ok(days.has('2027-12-31'));
 });
+
+test('range includes both local dates regardless of time and direction',()=>{
+  const late = new Date(2026,2,7,23,59);
+  const early = new Date(2026,2,9,0,1);
+  for(const [a,b] of [[late,early],[early,late]]) {
+    const days=new Set();
+    assert.equal(select(days,a,b,true),a);
+    assert.deepEqual([...days],['2026-03-07','2026-03-08','2026-03-09']);
+    assert.throws(()=>select(days,a,new Date(NaN),true),RangeError);
+    assert.equal(days.size,3);
+  }
+  assert.equal(late.getHours(),23);
+  assert.equal(early.getHours(),0);
+});

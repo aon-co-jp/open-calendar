@@ -11,8 +11,11 @@ function select(days, anchor, date, shift) {
     else days.add(key(date));
     return date;
   }
-  const d = new Date(Math.min(anchor,date));
-  const end = Math.max(anchor,date);
+  // Normalize copies so an earlier time on the last day cannot exclude it.
+  const times = [anchor,date].map(value => new Date(value).setHours(12,0,0,0));
+  if (!times.every(Number.isFinite)) throw new RangeError();
+  const d = new Date(Math.min(...times));
+  const end = Math.max(...times);
   // Compare calendar dates so leap years and daylight saving cannot extend the limit.
   const limitYear=d.getFullYear()+10;
   const lastDay=new Date(limitYear,d.getMonth()+1,0).getDate();

@@ -49,3 +49,9 @@ Keep debug APKs separate from store distribution. The Android build check does n
 Use synthetic events. Record APK and bundle builds, lint warnings and device results separately.
 
 架空の予定を使います。APK とバンドルのビルド、Lint 警告、実機の結果を分けて記録します。
+
+## Local dates / 現地の日付
+
+Evaluate all-day ranges by local calendar date. Preserve the original input timestamps.
+
+終日範囲は現地の日付で判定し、入力時刻を変更しません。

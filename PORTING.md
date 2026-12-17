@@ -104,3 +104,9 @@ Check the three-month view across December and January. Compare all-day event da
 12月と1月をまたぐ3か月表示を確認します。Windows、Android、Web でタイムゾーンを2種類に切り替え、終日予定の日付を比較します。
 
 Record the revision, environment, expected and actual results. / 対象コミット、環境、期待値、実測値を記録します。
+
+## Local dates / 現地の日付
+
+Run `node --test tests/dates.test.js tests/db-boundary.test.cjs` in Asia/Tokyo and America/New_York. The March 7–9, 2026 range covers three dates in both directions.
+
+Asia/Tokyo と America/New_York で `node --test tests/dates.test.js tests/db-boundary.test.cjs` を実行します。2026年3月7日から9日は逆向きでも3日間です。

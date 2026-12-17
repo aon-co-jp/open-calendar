@@ -223,3 +223,9 @@ Check the three-month view across December and January. Compare all-day event da
 VPS の通常運用では aruaru-db だけを使います。MongoDB は接続確認用に設定済みで、通常は停止しています。二重書き込みは無効です。 予定のサーバー同期は計画段階です。端末は open-cosmo 経由で同期する設計で、DB の接続情報を保持しません。
 
 The VPS uses aruaru-db alone. MongoDB is configured for connection tests and stays stopped during normal operation. Dual writes are disabled. Calendar sync through open-cosmo is planned. Clients must not store database credentials.
+
+## Local dates / 現地の日付
+
+Shift selection includes both local dates even when the end time is earlier in the day.
+
+Web 版の Shift 選択では終了時刻が開始時刻より早くても両端の日付を含めます。

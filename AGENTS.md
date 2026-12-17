@@ -24,3 +24,9 @@ Use synthetic events. Record APK and bundle builds, lint warnings and device res
 架空の予定を使います。APK とバンドルのビルド、Lint 警告、実機の結果を分けて記録します。
 
 Keep API changes backward compatible and versionless. Do not introduce REST. Report checks run and checks skipped. Update README.md and README.japan.md together with identical commands and paths.
+
+## Delivery / 反映手順
+
+For each change, read and update both READMEs, PORTING.md, POLICY.md and AGENTS.md. Test, commit, push and verify the revision on the VPS. Keep VPS uploads separate from public releases.
+
+変更ごとに日英 README、PORTING.md、POLICY.md、AGENTS.md を確認・更新します。テスト、コミット、push 後に VPS の反映先でコミットを照合します。VPS への転送と一般公開は区別します。
