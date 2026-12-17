@@ -1,0 +1,27 @@
+[Unit]
+Description=Open Calendar Web and trusted sync operations
+After=network.target open-runo-gateway.service
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/open-calendar/current
+EnvironmentFile=/etc/open-calendar.env
+ExecStart=/opt/open-calendar/current/calendar-sync
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=96M
+LimitNOFILE=512
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

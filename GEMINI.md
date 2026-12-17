@@ -34,3 +34,7 @@ For each change, read and update both READMEs, PORTING.md, POLICY.md and AGENTS.
 Verify the SHA-256 hashes after uploading build artifacts to the revision-specific VPS directory.
 
 VPS のコミット別ディレクトリへ成果物を転送した後、SHA-256 を照合します。
+
+Test synchronization with two isolated browser sessions and delete synthetic records. Never log sync codes.
+
+同期は独立した2セッションで検証し、試験データは削除します。同期コードをログに記録しません。

@@ -18,6 +18,7 @@ function acceptEncodedCSV(encoded) {
 let en = localStorage.getItem('lang')==='en';
 let now = new Date(), center = now, anchor, follow=true;
 const days = new Set();
+const events = new Map();
 let keyboardRange;
 document.addEventListener('keyup', e => {
   if (e.key === 'Shift') keyboardRange = null;
@@ -65,6 +66,11 @@ function render() {
         button.classList.add('holiday');
         button.title+=' '+t(holiday,'Public holiday');
         notes.push(button.title);
+      }
+      if(events.has(id)){
+        button.classList.add('has-event');
+        button.title+=' · '+events.get(id);
+        notes.push(id+' · '+events.get(id));
       }
       button.setAttribute('aria-label',button.title);
       button.onkeydown=e=>{

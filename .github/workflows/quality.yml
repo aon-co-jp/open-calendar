@@ -17,6 +17,7 @@ jobs:
           cmp AI.md AGENTS.md && cmp AI.md CLAUDE.md && cmp AI.md GEMINI.md
           npx --yes markdownlint-cli@0.45.0 --disable MD013 MD060 -- README.md README.japan.md PORTING.md POLICY.md
           cargo fmt --check
+          cargo check --manifest-path sync/Cargo.toml --locked
           cargo clippy --locked -- -D warnings
           cargo run --locked
           rustup target add wasm32-unknown-unknown

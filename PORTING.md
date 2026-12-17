@@ -14,10 +14,6 @@ Check residency and startup on Windows and launcher updates on Android. Future L
 
 ## サーバー / Server
 
-ConoHa VPS は未対応。TLS、秘密情報の注入、バックアップ復元、ロールバックを検証してから配備する。
-
-ConoHa VPS deployment is pending. Verify TLS, secret injection, backup restoration and rollback before deployment.
-
 ## 祝日 / Holidays
 
 内閣府の Shift_JIS CSV を保存し、以下を実行します。RJSON light が `data/holidays.rjson` を生成、検証し、共有画面用ファイルとの一致を確認します。
@@ -116,3 +112,9 @@ Asia/Tokyo と America/New_York で `node --test tests/dates.test.js tests/db-bo
 Run `node tests/browser.cjs` with Edge and playwright-core. Check Shift across January 31 and February 1, then reverse direction.
 
 Edge と playwright-core で `node tests/browser.cjs` を実行し、1月31日から2月1日をまたいで Shift 選択を伸縮します。
+
+## Web sync / Web 同期
+
+Build with `cargo build --locked --release --manifest-path sync/Cargo.toml`. Serve the binary and web directory from `/opt/open-calendar/current`. Install `sync/open-calendar.service` and provide only `OPEN_RUNO_SERVICE_API_KEY` via a root-only environment file. Route `/open-calendar` to loopback port 18192 with the prefix stripped. Run `node tests/public-sync.cjs` against the live service with synthetic data only. Backup restoration remains unverified.
+
+`cargo build --locked --release --manifest-path sync/Cargo.toml` でビルドし、実行ファイルと web ディレクトリを `/opt/open-calendar/current` に配置します。`sync/open-calendar.service` を登録し、root 専用の環境ファイルで `OPEN_RUNO_SERVICE_API_KEY` のみ渡します。`/open-calendar` の接頭辞を除いてループバックの18192番に転送します。公開環境での `node tests/public-sync.cjs` は架空データ専用です。バックアップ復元は未検証です。

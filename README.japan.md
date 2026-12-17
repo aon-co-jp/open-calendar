@@ -220,9 +220,9 @@ Check the three-month view across December and January. Compare all-day event da
 
 ## VPS · aruaru-db
 
-VPS の通常運用では aruaru-db だけを使います。MongoDB は接続確認用に設定済みで、通常は停止しています。二重書き込みは無効です。 予定のサーバー同期は計画段階です。端末は open-cosmo 経由で同期する設計で、DB の接続情報を保持しません。
+VPS の通常運用では aruaru-db だけを使います。MongoDB は接続確認用に設定済みで、通常は停止しています。二重書き込みは無効です。 Web 版の手動同期は RPoem ゲートウェイを経由します。端末に DB の接続情報は置きません。
 
-The VPS uses aruaru-db alone. MongoDB is configured for connection tests and stays stopped during normal operation. Dual writes are disabled. Calendar sync through open-cosmo is planned. Clients must not store database credentials.
+The VPS uses aruaru-db alone. MongoDB is configured for connection tests and stays stopped during normal operation. Dual writes are disabled. Manual web sync uses the RPoem gateway. Clients must not store database credentials.
 
 ## Local dates / 現地の日付
 
@@ -235,3 +235,21 @@ Web 版の Shift 選択では終了時刻が開始時刻より早くても両端
 On the web, hold Shift and use the arrow keys to extend a date selection. Reverse direction to shrink it. Dates selected before the gesture stay selected.
 
 Web 版では Shift を押しながら矢印キーで範囲を伸ばし、逆方向に戻すと縮められます。操作前の選択日は残ります。
+
+## [Web calendar / Web 版](https://easy-web.tokyo/open-calendar/)
+
+### 日本語の手順
+
+1. 「予定と同期」を開き、日付と予定を入力して「反映」を押します。1日1件です。
+2. 初回は「新規発行」で同期コードを取得し、安全に保管して「保存」を押します。
+3. 別の端末では同じコードを入力して「読込」を押します。変更後は閉じる前に保存してください。
+
+### English instructions
+
+1. Open Events & sync. Enter a date and an event, then press Apply. Each date holds one entry.
+2. Create a code, store it securely and press Save.
+3. On another device enter the code and press Load. Save edits before closing the page.
+
+同期コードを持つ人は閲覧・変更・削除できます。紛失したコードは復元できません。自動同期と Google カレンダー連携は未対応です。
+
+Anyone with the code can read, edit or delete the calendar. Lost codes cannot be recovered. Automatic sync and Google Calendar integration are unavailable.

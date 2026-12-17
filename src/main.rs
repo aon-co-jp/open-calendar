@@ -33,7 +33,8 @@ fn main() {
             "update.js",
             "dates.js",
             "layout.js",
-            "app.js"
+            "app.js",
+            "sync.js"
         ]
     );
     for id in [

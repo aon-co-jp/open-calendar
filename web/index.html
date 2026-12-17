@@ -11,10 +11,34 @@
 <script defer src="dates.js"></script>
 <script defer src="layout.js"></script>
 <script defer src="app.js"></script>
+<script defer src="sync.js"></script>
 </head>
 <body>
 <header><strong id="brand">壁カレ（オープン・ソース版）</strong><button id="language">English</button></header>
 <nav><button id="prev">‹</button><input id="year" type="number" min="1900" max="9998" aria-label="年 / Year"><button id="next">›</button><button id="today"></button><button id="clear"></button></nav>
+<details id="planner">
+<summary>予定と同期 / Events &amp; sync</summary>
+<fieldset id="controls">
+<div class="tools">
+<input id="eventDate" type="date" min="1900-01-01" max="9998-12-31" required aria-label="日付 / Date">
+<input id="eventTitle" type="text" maxlength="160" placeholder="予定 / Event" aria-label="予定 / Event">
+<button id="applyEvent">反映 / Apply</button>
+</div>
+<p>1日1件。空欄で反映すると削除します。保存前にページを閉じると変更は失われます。<br>One event per day. Apply a blank entry to remove it. Save before leaving.</p>
+<div id="remoteSync">
+<p>選択日と予定を暗号化して同期します。最初は新規発行して保存し、別の端末ではコードを入力して読込を押してください。コードを知る人は編集・削除できます。再発行での復旧はできません。</p>
+<p>Sync selected dates and events encrypted. Create a code and save, then enter the code and load on another device. Anyone with the code can edit or delete. Lost codes cannot be recovered.</p>
+<div class="tools">
+<button id="newCode">新規発行 / Create</button>
+<input type="password" id="syncCode" maxlength="44" autocomplete="off" spellcheck="false" placeholder="同期コード / Sync code" aria-label="同期コード / Sync code">
+<button id="showCode">表示切替 / Show or hide</button>
+<button id="copyCode">コピー / Copy</button>
+</div>
+<div class="tools"><button id="syncSave">保存 / Save</button><button id="syncRead">読込 / Load</button><button id="syncRemove">サーバーから削除 / Delete online</button></div>
+</div>
+</fieldset>
+<output id="syncStatus" role="status"></output>
+</details>
 <main></main>
 <footer aria-live="polite"></footer>
 </body>
