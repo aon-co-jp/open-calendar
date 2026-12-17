@@ -212,4 +212,14 @@ After migration the Android debug APK and release bundle built successfully. Lin
 
 12月と1月をまたぐ3か月表示を確認します。Windows、Android、Web でタイムゾーンを2種類に切り替え、終日予定の日付を比較します。
 
+## Compatibility check
+
+Check the three-month view across December and January. Compare all-day event dates in two time zones on Windows, Android and the web.
+
 [PORTING.md](PORTING.md) · [POLICY.md](POLICY.md) · [AGENTS.md](AGENTS.md)
+
+## VPS · aruaru-db
+
+VPS の通常運用では aruaru-db だけを使います。MongoDB は接続確認用に設定済みで、通常は停止しています。二重書き込みは無効です。 予定のサーバー同期は計画段階です。端末は open-cosmo 経由で同期する設計で、DB の接続情報を保持しません。
+
+The VPS uses aruaru-db alone. MongoDB is configured for connection tests and stays stopped during normal operation. Dual writes are disabled. Calendar sync through open-cosmo is planned. Clients must not store database credentials.
