@@ -79,9 +79,9 @@ Run the browser checks with playwright-core available and rebuild the Windows in
 
 playwright-core を用意してブラウザー試験を実行し、scripts/windows.ps1 で Windows 版を再ビルドします。
 
-~~~sh
+```sh
 node --test tests/dates.test.js
-~~~
+```
 
 ## 2026-12-16 / Distribution checks / 配布物の検証
 
@@ -93,9 +93,9 @@ Use Gradle 8.14.3, JDK 17 and Android SDK 36. The Windows installer passed isola
 
 Gradle 8.14.3、JDK 17、Android SDK 36 を使用します。Windows インストーラーは分離環境での起動試験に合格しました。
 
-~~~sh
+```sh
 gradle -p android assembleDebug bundleRelease lintDebug
-~~~
+```
 
 ## open-calendar — migration checklist / 移行時の確認
 
@@ -110,3 +110,9 @@ Record the revision, environment, expected and actual results. / 対象コミッ
 Run `node --test tests/dates.test.js tests/db-boundary.test.cjs` in Asia/Tokyo and America/New_York. The March 7–9, 2026 range covers three dates in both directions.
 
 Asia/Tokyo と America/New_York で `node --test tests/dates.test.js tests/db-boundary.test.cjs` を実行します。2026年3月7日から9日は逆向きでも3日間です。
+
+## Shift + arrow keys / Shift と矢印キー
+
+Run `node tests/browser.cjs` with Edge and playwright-core. Check Shift across January 31 and February 1, then reverse direction.
+
+Edge と playwright-core で `node tests/browser.cjs` を実行し、1月31日から2月1日をまたいで Shift 選択を伸縮します。

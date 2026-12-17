@@ -55,3 +55,9 @@ Use synthetic events. Record APK and bundle builds, lint warnings and device res
 Evaluate all-day ranges by local calendar date. Preserve the original input timestamps.
 
 終日範囲は現地の日付で判定し、入力時刻を変更しません。
+
+## Shift + arrow keys / Shift と矢印キー
+
+Changing a keyboard range must preserve earlier selections and keep focus on the new endpoint.
+
+キー操作で範囲を変更しても以前の選択を保持し、移動先にフォーカスを残します。

@@ -18,6 +18,11 @@ function acceptEncodedCSV(encoded) {
 let en = localStorage.getItem('lang')==='en';
 let now = new Date(), center = now, anchor, follow=true;
 const days = new Set();
+let keyboardRange;
+document.addEventListener('keyup', e => {
+  if (e.key === 'Shift') keyboardRange = null;
+});
+window.addEventListener('blur', () => { keyboardRange = null; });
 const t = (ja,english) => en ? english : ja;
 function render() {
   document.documentElement.lang=t('ja','en');
@@ -63,17 +68,37 @@ function render() {
       }
       button.setAttribute('aria-label',button.title);
       button.onkeydown=e=>{
-        if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if(e.altKey || e.ctrlKey || e.metaKey) return;
         const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];
         if(!step) return;
         e.preventDefault();
         const target=new Date(date);
         target.setDate(target.getDate()+step);
         const targetId=key(target);
-        if(!get(targetId)) move(Math.sign(step));
+        if(!get(targetId)) {
+          const next=new Date(center.getFullYear(),center.getMonth()+Math.sign(step),1);
+          if(next.getFullYear()<1900 || next.getFullYear()>9998) return;
+          move(Math.sign(step));
+        }
+        if(e.shiftKey) {
+          if(keyboardRange?.last!==id) keyboardRange={start:date,base:new Set(days)};
+          const result=new Set(keyboardRange.base);
+          try { select(result,keyboardRange.start,target,true); }
+          catch {
+            get(id)?.focus();
+            footer.textContent=t('範囲は10年以内で指定してください','Select at most ten years');
+            return;
+          }
+          days.clear();
+          for(const day of result) days.add(day);
+          keyboardRange.last=targetId;
+          anchor=keyboardRange.start;
+          render();
+        } else keyboardRange=null;
         get(targetId)?.focus();
       };
       button.onclick=e=>{
+        keyboardRange=null;
         try { anchor=select(days,anchor,date,e.shiftKey); }
         catch { footer.textContent=t('範囲は10年以内で指定してください','Select at most ten years'); return; }
         render();
@@ -100,7 +125,7 @@ get('year').onchange=e=>move(0,e.target.checkValidity() && e.target.value ? +e.t
 get('prev').onclick=()=>move(-1);
 get('next').onclick=()=>move(1);
 get('today').onclick=()=>{center=now=new Date();follow=true;render()};
-get('clear').onclick=()=>{days.clear();anchor=null;render()};
+get('clear').onclick=()=>{days.clear();keyboardRange=null;anchor=null;render()};
 get('language').onclick=()=>{en=!en;localStorage.setItem('lang',t('ja','en'));render()};
 let last=0;
 for(const target of [main,get('year')]) target.onwheel=e=>{

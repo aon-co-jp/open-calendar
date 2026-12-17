@@ -229,3 +229,9 @@ The VPS uses aruaru-db alone. MongoDB is configured for connection tests and sta
 Shift selection includes both local dates even when the end time is earlier in the day.
 
 Web 版の Shift 選択では終了時刻が開始時刻より早くても両端の日付を含めます。
+
+## Shift + arrow keys / Shift と矢印キー
+
+On the web, hold Shift and use the arrow keys to extend a date selection. Reverse direction to shrink it. Dates selected before the gesture stay selected.
+
+Web 版では Shift を押しながら矢印キーで範囲を伸ばし、逆方向に戻すと縮められます。操作前の選択日は残ります。
