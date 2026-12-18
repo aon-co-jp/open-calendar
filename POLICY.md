@@ -67,3 +67,7 @@ Changing a keyboard range must preserve earlier selections and keep focus on the
 The browser encrypts selections and events with AES-GCM. The server receives ciphertext and a derived bearer token. It accepts three trusted GraphQL operations and uses the existing RPoem ConnectRPC methods. A single writer checks revisions. Do not run multiple writers without shared atomic updates.
 
 選択日と予定はブラウザーで AES-GCM 暗号化します。サーバーには暗号文とコードから導出した認証トークンを送ります。登録済み GraphQL 操作3件から既存の RPoem ConnectRPC を利用します。更新の競合検査は単一プロセス内で行います。共有の原子的更新を導入するまで書き込みプロセスを増やしません。
+
+## 2026-12-18 / Verification record
+
+The date, browser and public sync checks passed as recorded in both READMEs. The live sync test used isolated sessions and synthetic data and verified deletion. The Android build remains unverified on this checkout because Gradle is unavailable in WSL; historical reports are not current evidence. Do not mark Android distribution complete until APK, bundle and lint are rerun.

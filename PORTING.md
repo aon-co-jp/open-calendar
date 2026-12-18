@@ -118,3 +118,13 @@ Edge と playwright-core で `node tests/browser.cjs` を実行し、1月31日�
 Build with `cargo build --locked --release --manifest-path sync/Cargo.toml`. Serve the binary and web directory from `/opt/open-calendar/current`. Install `sync/open-calendar.service` and provide only `OPEN_RUNO_SERVICE_API_KEY` via a root-only environment file. Route `/open-calendar` to loopback port 18192 with the prefix stripped. Run `node tests/public-sync.cjs` against the live service with synthetic data only. Backup restoration remains unverified.
 
 `cargo build --locked --release --manifest-path sync/Cargo.toml` でビルドし、実行ファイルと web ディレクトリを `/opt/open-calendar/current` に配置します。`sync/open-calendar.service` を登録し、root 専用の環境ファイルで `OPEN_RUNO_SERVICE_API_KEY` のみ渡します。`/open-calendar` の接頭辞を除いてループバックの18192番に転送します。公開環境での `node tests/public-sync.cjs` は架空データ専用です。バックアップ復元は未検証です。
+
+## 2026-12-18 / Resume verification
+
+Run `cargo build --locked --release --manifest-path sync/Cargo.toml` (Rust 1.100.0, Windows x64 MSVC): passed after fetching `polling`.
+
+Run `node --test tests/dates.test.js tests/db-boundary.test.cjs` with `TZ=Asia/Tokyo` and `TZ=America/New_York`: 7/7 passed in each zone. Run `node tests/browser.cjs`: Edge rollover and mobile layout passed.
+
+Run `node tests/public-sync.cjs`: two isolated Edge sessions passed save, read, conflict rejection, deletion and empty read using a synthetic event; no record remained. The VPS service was active and the public calendar returned HTTP 200.
+
+Android APK, bundle and lint were not rebuilt because WSL has no `gradle` command. Do not treat the December 16 copied logs as a fresh build.

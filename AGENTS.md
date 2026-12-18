@@ -38,3 +38,9 @@ VPS のコミット別ディレクトリへ成果物を転送した後、SHA-256
 Test synchronization with two isolated browser sessions and delete synthetic records. Never log sync codes.
 
 同期は独立した2セッションで検証し、試験データは削除します。同期コードをログに記録しません。
+
+## Resume checkpoint / 再開時の確認
+
+2026-12-18: Sync release build, date tests in two time zones, Edge browser checks and public two-session sync passed; see both READMEs and PORTING.md for exact results. Android APK, bundle and lint remain unverified because Gradle is unavailable in WSL. Do not claim a fresh Android build until all three tasks run successfully.
+
+2026-12-18: 同期 Release ビルド、2タイムゾーンの日付試験、Edge ブラウザー確認、公開同期の2セッション試験は合格しました。詳細は日英 README と PORTING.md を参照してください。WSL に Gradle がなく、Android APK・Bundle・Lint は未確認です。3項目を再実行して成功するまで新規 Android ビルド完了と扱わないでください。

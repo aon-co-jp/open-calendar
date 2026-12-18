@@ -253,3 +253,12 @@ Web 版では Shift を押しながら矢印キーで範囲を伸ばし、逆方
 同期コードを持つ人は閲覧・変更・削除できます。紛失したコードは復元できません。自動同期と Google カレンダー連携は未対応です。
 
 Anyone with the code can read, edit or delete the calendar. Lost codes cannot be recovered. Automatic sync and Google Calendar integration are unavailable.
+
+## 2026-12-18 / 再開時の検証結果
+
+- Rust 1.100.0・Windows x64 MSVC で `cargo build --locked --release --manifest-path sync/Cargo.toml` が成功しました。不足していた `polling` crate を取得してからビルドしました。
+- `node --test tests/dates.test.js tests/db-boundary.test.cjs` は `Asia/Tokyo` と `America/New_York` の両方で各7件すべて合格しました。
+- `node tests/browser.cjs` は Edge で日付の境界移動とモバイル表示の確認に合格しました。
+- `node tests/public-sync.cjs` は公開サービスで、分離した Edge 2セッションと合成予定を使って合格しました。保存、読込、競合拒否、削除、削除後に保存データがないことを確認し、合成データは残っていません。
+- VPS の `open-calendar.service` は稼働中で、公開カレンダーは HTTP 200 を返しました。
+- WSL に `gradle` がなく、Android の新しいビルドは未確認です。12月16日の APK・Lint 結果は過去の記録であり、今回の新規ビルド結果ではありません。
