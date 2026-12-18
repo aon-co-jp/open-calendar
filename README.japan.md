@@ -261,4 +261,4 @@ Anyone with the code can read, edit or delete the calendar. Lost codes cannot be
 - `node tests/browser.cjs` は Edge で日付の境界移動とモバイル表示の確認に合格しました。
 - `node tests/public-sync.cjs` は公開サービスで、分離した Edge 2セッションと合成予定を使って合格しました。保存、読込、競合拒否、削除、削除後に保存データがないことを確認し、合成データは残っていません。
 - VPS の `open-calendar.service` は稼働中で、公開カレンダーは HTTP 200 を返しました。
-- WSL に `gradle` がなく、Android の新しいビルドは未確認です。12月16日の APK・Lint 結果は過去の記録であり、今回の新規ビルド結果ではありません。
+- Android ビルド: 公式 SHA-256 を照合した Gradle 8.14.3 と AGP 8.11.0 で `gradle -p android assembleDebug bundleRelease lintDebug --no-daemon` が成功しました。APK `android/build/outputs/apk/debug/OpenCalendar-debug.apk` (31,442 bytes; SHA-256 `90D96D15347FA8EEACDA0FCEDB83CF0F69977666202692944E7096377EB97ECA`) と AAB `android/build/outputs/bundle/release/OpenCalendar-release.aab` (25,178 bytes; SHA-256 `7EE52AF4FD32253EA33687193EDCB3C46D818B376AA6DB554A3A9B5053D1ED5A`) の両方に `assets/index.html` と `assets/sync.js` が含まれています。Lint はエラー0、警告5でした。実機へのインストールと起動は未実施です。

@@ -70,4 +70,4 @@ The browser encrypts selections and events with AES-GCM. The server receives cip
 
 ## 2026-12-18 / Verification record
 
-The date, browser and public sync checks passed as recorded in both READMEs. The live sync test used isolated sessions and synthetic data and verified deletion. The Android build remains unverified on this checkout because Gradle is unavailable in WSL; historical reports are not current evidence. Do not mark Android distribution complete until APK, bundle and lint are rerun.
+The date, browser and public sync checks passed as recorded in both READMEs. Gradle 8.14.3 / AGP 8.11.0 rebuilt the APK and AAB successfully; both packages contain the web sync assets. Lint reported 0 errors and 5 warnings. Record device installation and launch separately; those checks were not run.

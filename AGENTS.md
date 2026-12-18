@@ -41,6 +41,6 @@ Test synchronization with two isolated browser sessions and delete synthetic rec
 
 ## Resume checkpoint / 再開時の確認
 
-2026-12-18: Sync release build, date tests in two time zones, Edge browser checks and public two-session sync passed; see both READMEs and PORTING.md for exact results. Android APK, bundle and lint remain unverified because Gradle is unavailable in WSL. Do not claim a fresh Android build until all three tasks run successfully.
+2026-12-18: Sync release build, date tests in two time zones, Edge checks, public two-session sync, and Android APK/AAB/Lint passed. Gradle 8.14.3 was checksum-verified and used with AGP 8.11.0. Lint: 0 errors, 5 warnings. No Android device installation or launch was performed; keep it as a separate follow-up.
 
-2026-12-18: 同期 Release ビルド、2タイムゾーンの日付試験、Edge ブラウザー確認、公開同期の2セッション試験は合格しました。詳細は日英 README と PORTING.md を参照してください。WSL に Gradle がなく、Android APK・Bundle・Lint は未確認です。3項目を再実行して成功するまで新規 Android ビルド完了と扱わないでください。
+2026-12-18: 同期 Release ビルド、2タイムゾーンの日付試験、Edge 確認、公開同期の2セッション試験、Android APK・AAB・Lint は合格しました。Gradle 8.14.3 は公式チェックサムを照合して AGP 8.11.0 と使用しました。Lint はエラー0、警告5です。Android 実機へのインストール・起動は行っていないため、別の確認項目として扱ってください。

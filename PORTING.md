@@ -127,4 +127,4 @@ Run `node --test tests/dates.test.js tests/db-boundary.test.cjs` with `TZ=Asia/T
 
 Run `node tests/public-sync.cjs`: two isolated Edge sessions passed save, read, conflict rejection, deletion and empty read using a synthetic event; no record remained. The VPS service was active and the public calendar returned HTTP 200.
 
-Android APK, bundle and lint were not rebuilt because WSL has no `gradle` command. Do not treat the December 16 copied logs as a fresh build.
+Gradle 8.14.3 (verified against the official archive SHA-256) and AGP 8.11.0: `gradle -p android assembleDebug bundleRelease lintDebug --no-daemon` passed. APK `android/build/outputs/apk/debug/OpenCalendar-debug.apk` SHA-256 `90D96D15347FA8EEACDA0FCEDB83CF0F69977666202692944E7096377EB97ECA`; AAB `android/build/outputs/bundle/release/OpenCalendar-release.aab` SHA-256 `7EE52AF4FD32253EA33687193EDCB3C46D818B376AA6DB554A3A9B5053D1ED5A`. Both contain `assets/index.html` and `assets/sync.js`. Lint: 0 errors, 5 warnings. No real-device install or launch was run.
