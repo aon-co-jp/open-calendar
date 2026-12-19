@@ -45,6 +45,7 @@ public final class Widget extends AppWidgetProvider {
             }
         }
         RemoteViews views=new RemoteViews(c.getPackageName(),R.layout.calendar);
+        views.setContentDescription(R.id.calendar, c.getString(R.string.app_name) + " " + today);
         views.setImageViewBitmap(R.id.calendar,image);
         views.setOnClickPendingIntent(R.id.calendar,PendingIntent.getActivity(c,0,new Intent(c,MainActivity.class),PendingIntent.FLAG_IMMUTABLE));
         manager.updateAppWidget(ids,views);

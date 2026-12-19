@@ -262,3 +262,9 @@ Anyone with the code can read, edit or delete the calendar. Lost codes cannot be
 - `node tests/public-sync.cjs` passed against the public service using two isolated Edge sessions and a synthetic event. Save, read, conflict rejection, delete, and the subsequent empty read passed; no synthetic record remained.
 - The VPS `open-calendar.service` was active and the public calendar returned HTTP 200.
 - Android build: Gradle 8.14.3 (official archive SHA-256 verified) with AGP 8.11.0 completed `gradle -p android assembleDebug bundleRelease lintDebug --no-daemon` successfully. APK `android/build/outputs/apk/debug/OpenCalendar-debug.apk` (31,442 bytes; SHA-256 `90D96D15347FA8EEACDA0FCEDB83CF0F69977666202692944E7096377EB97ECA`) and AAB `android/build/outputs/bundle/release/OpenCalendar-release.aab` (25,178 bytes; SHA-256 `7EE52AF4FD32253EA33687193EDCB3C46D818B376AA6DB554A3A9B5053D1ED5A`) both contain `assets/index.html` and `assets/sync.js`. Lint: 0 errors, 5 warnings. No device install or launch was run.
+
+## 2026-12-19 / Android widget / ウィジェット
+
+APK and AAB builds passed. Lint reported 0 errors and 3 warnings. The Android launcher uses an adaptive calendar icon. The widget keeps its painted background with transparent margins and includes today’s date in its accessibility label. Check the icon, margins and date announcement on a device.
+
+`gradle -p android assembleDebug bundleRelease lintDebug --offline --no-daemon`

@@ -44,3 +44,11 @@ Test synchronization with two isolated browser sessions and delete synthetic rec
 2026-12-18: Sync release build, date tests in two time zones, Edge checks, public two-session sync, and Android APK/AAB/Lint passed. Gradle 8.14.3 was checksum-verified and used with AGP 8.11.0. Lint: 0 errors, 5 warnings. No Android device installation or launch was performed; keep it as a separate follow-up.
 
 2026-12-18: 同期 Release ビルド、2タイムゾーンの日付試験、Edge 確認、公開同期の2セッション試験、Android APK・AAB・Lint は合格しました。Gradle 8.14.3 は公式チェックサムを照合して AGP 8.11.0 と使用しました。Lint はエラー0、警告5です。Android 実機へのインストール・起動は行っていないため、別の確認項目として扱ってください。
+
+## 2026-12-19 / Android widget / ウィジェット
+
+APK and AAB builds passed. Lint reported 0 errors and 3 warnings. The Android launcher uses an adaptive calendar icon. The widget keeps its painted background with transparent margins and includes today’s date in its accessibility label. Check the icon, margins and date announcement on a device.
+
+APK・AAB ビルド成功。Lint はエラー0件、警告3件です。Android にアダプティブアイコンを追加しました。ウィジェットはカレンダーの背景色を維持し、余白を透明にしました。読み上げ用の説明に当日の日付を追加しました。次は実機でアイコン、余白、日付の読み上げを確認してください。
+
+`gradle -p android assembleDebug bundleRelease lintDebug --offline --no-daemon`

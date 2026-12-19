@@ -71,3 +71,11 @@ The browser encrypts selections and events with AES-GCM. The server receives cip
 ## 2026-12-18 / Verification record
 
 The date, browser and public sync checks passed as recorded in both READMEs. Gradle 8.14.3 / AGP 8.11.0 rebuilt the APK and AAB successfully; both packages contain the web sync assets. Lint reported 0 errors and 5 warnings. Record device installation and launch separately; those checks were not run.
+
+## 2026-12-19 / Android widget / ウィジェット
+
+APK and AAB builds passed. Lint reported 0 errors and 3 warnings. The Android launcher uses an adaptive calendar icon. The widget keeps its painted background with transparent margins and includes today’s date in its accessibility label. Check the icon, margins and date announcement on a device.
+
+APK・AAB ビルド成功。Lint はエラー0件、警告3件です。Android にアダプティブアイコンを追加しました。ウィジェットはカレンダーの背景色を維持し、余白を透明にしました。読み上げ用の説明に当日の日付を追加しました。次は実機でアイコン、余白、日付の読み上げを確認してください。
+
+`gradle -p android assembleDebug bundleRelease lintDebug --offline --no-daemon`
