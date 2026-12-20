@@ -268,3 +268,13 @@ Anyone with the code can read, edit or delete the calendar. Lost codes cannot be
 APK・AAB ビルド成功。Lint はエラー0件、警告3件です。Android にアダプティブアイコンを追加しました。ウィジェットはカレンダーの背景色を維持し、余白を透明にしました。読み上げ用の説明に当日の日付を追加しました。次は実機でアイコン、余白、日付の読み上げを確認してください。
 
 `gradle -p android assembleDebug bundleRelease lintDebug --offline --no-daemon`
+
+
+## VPS · site-check
+
+必須の7ファイルと、1月1日・11月23日を含む16日以上の祝日データを確認します。日本時間の10月から翌年分に検査対象を切り替えます。 RPoemのPython 3スクリプトを15分ごとにサーバー内で実行します。3回連続で失敗するとsystemdに失敗を記録します。アプリの再起動は行いません。
+
+```sh
+python3 -I /opt/site-check/RPoem/check.py /opt/site-check/open-calendar/site.json --all
+journalctl -u site-check@open-calendar.service -n 12
+```

@@ -1,0 +1,6 @@
+{
+  "port":18192,
+  "title":"<title>壁カレ",
+  "required":["app.js","sync.js","holidays.js","style.css","dates.js","layout.js","update.js"],
+  "next_year_from":10
+}

@@ -268,3 +268,13 @@ Anyone with the code can read, edit or delete the calendar. Lost codes cannot be
 APK and AAB builds passed. Lint reported 0 errors and 3 warnings. The Android launcher uses an adaptive calendar icon. The widget keeps its painted background with transparent margins and includes today’s date in its accessibility label. Check the icon, margins and date announcement on a device.
 
 `gradle -p android assembleDebug bundleRelease lintDebug --offline --no-daemon`
+
+
+## VPS · site-check
+
+Check seven required assets and at least 16 holiday dates including January 1 and November 23. In October (JST) the check switches to next year. RPoem’s Python 3 checker runs locally every 15 minutes. After three failures systemd records a failed check without restarting the application.
+
+```sh
+python3 -I /opt/site-check/RPoem/check.py /opt/site-check/open-calendar/site.json --all
+journalctl -u site-check@open-calendar.service -n 12
+```

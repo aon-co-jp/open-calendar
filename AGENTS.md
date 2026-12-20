@@ -52,3 +52,8 @@ APK and AAB builds passed. Lint reported 0 errors and 3 warnings. The Android la
 APK・AAB ビルド成功。Lint はエラー0件、警告3件です。Android にアダプティブアイコンを追加しました。ウィジェットはカレンダーの背景色を維持し、余白を透明にしました。読み上げ用の説明に当日の日付を追加しました。次は実機でアイコン、余白、日付の読み上げを確認してください。
 
 `gradle -p android assembleDebug bundleRelease lintDebug --offline --no-daemon`
+
+
+## VPS · site-check
+
+Test missing content and retries before deployment. / 配備前に欠落と再試行をテストします。
